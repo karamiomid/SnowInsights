@@ -30,7 +30,7 @@ CREATE TABLE orders_change_log (
 CREATE STREAM orders_stream ON TABLE orders;
 SELECT COUNT(*) AS initial_changes FROM orders_stream; -- 0
 
--- 3. Apply the three changes from the video.
+-- 3. Apply the three order changes.
 INSERT INTO orders VALUES (103, 'New');
 UPDATE orders SET status = 'Paid' WHERE id = 102;
 DELETE FROM orders WHERE id = 101;
